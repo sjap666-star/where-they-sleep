@@ -302,7 +302,7 @@ body:not(.cl) #det .dtile{display:flex!important;flex-direction:row!important;al
 body:not(.cl) #det .dtile>svg,body:not(.cl) #det .dtile>img{width:30px!important;height:30px!important;flex:none}
 body:not(.cl) #det .dtile .dl{text-align:left!important;font-size:12.5px!important;line-height:1.12!important;white-space:normal!important;margin:0!important}
 body:not(.cl) #det .dbig b{font-size:clamp(52px,8vh,72px)}}
-</style><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@200;300;400;500;600&display=swap" rel="stylesheet"><style>
+</style><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow+Condensed:wght@200;300;400;500;600&display=swap" rel="stylesheet"><style>
 /* ================= the spread: 12 columns, two type families ================= */
 body.cl{--gg:20px;--gc:calc((100vw - 280px)/12);--sans:"Barlow","Helvetica Neue",Arial,sans-serif;--cond:"Barlow Condensed","Barlow",sans-serif}
 body.cl #det{width:calc(4*var(--gc) + 3*var(--gg))!important;max-height:none!important;overflow:visible!important;padding:0!important;margin-left:0!important}
@@ -501,6 +501,115 @@ body #dock .dbtn{font-weight:500!important;font-size:13.5px!important}
  body.clp #crumb{bottom:auto!important;top:18px!important;left:auto!important;right:20px!important}
  body.clp #srcb{display:none!important}
 }
+</style><style>
+/* =====================================================================
+   ONE GRID, ONE TYPE SCALE
+   grid: 12 columns, 30px outer margin, 20px gutter, 4px baseline
+   type: Fraunces (title, sentence) / Barlow (labels, text)
+         Barlow Semi Condensed (names on the sky) / Barlow Condensed (numbers)
+   sizes: 11 / 12.5 / 14 / 17 / 22 on the sky, name 30 and numeral in the sheet
+   ===================================================================== */
+html body,html body.cl{--m:30px;--gg:20px;--gc:calc((100vw - 2*var(--m) - 11*var(--gg))/12);--pad:30px;
+ --sans:"Barlow","Helvetica Neue",Arial,sans-serif;--semi:"Barlow Semi Condensed","Barlow",sans-serif;--cond:"Barlow Condensed","Barlow",sans-serif}
+/* ---- top band: title, count and sentence, day control share y = 28 ---- */
+html body #ov{top:28px!important;left:var(--m)!important}
+html body #h{font:500 22px/24px var(--serif)!important;letter-spacing:-.012em!important;font-variation-settings:"opsz" 36,"SOFT" 50!important;margin:0!important;text-shadow:0 0 14px rgba(255,255,255,.35),0 0 3px rgba(22,26,104,.5)!important;word-spacing:-.02em}
+html body.cl #h,html body.clp #h,html body.det #h{font:400 30px/32px var(--serif)!important;letter-spacing:-.018em!important;font-variation-settings:"opsz" 72,"SOFT" 50!important}
+html body #lv{top:30px!important;font:500 12.5px/16px var(--sans)!important;letter-spacing:.012em!important;color:#E6EAFF!important;text-shadow:0 0 8px rgba(22,26,104,.7)!important}
+html body.main:not(.det) #sub{top:52px!important;bottom:auto!important;font:400 17px/24px var(--serif)!important;letter-spacing:-.008em!important;font-variation-settings:"opsz" 24,"SOFT" 50!important;max-width:calc(4*var(--gc) + 3*var(--gg))!important;text-wrap:balance}
+html body #day{top:28px!important;right:var(--m)!important;width:calc(3*var(--gc) + 2*var(--gg))!important;max-width:none!important}
+@media (min-width:1500px){html body #day{width:calc(2*var(--gc) + var(--gg))!important}}
+html body #dayl{font:500 12.5px/16px var(--sans)!important;letter-spacing:.012em!important;text-align:left!important;color:#E6EAFF!important;margin-top:8px!important}
+html body #hint{font:400 11.5px/15px var(--sans)!important;letter-spacing:.012em!important;text-align:left!important;color:rgba(214,221,255,.85)!important}
+/* ---- key: one pitch for every row = 3/4 of a column, so every 4th slot is a column line ---- */
+html body #key{margin-top:50px!important;--kw:clamp(78px,calc(.75*(var(--gc) + var(--gg))),90px)}
+html body #key p.k2,html body #key p.k5,html body #key p.k6,html body #key p.k4{gap:0!important}
+html body #key p.k2 button,html body #key p.k5 button,html body #key p.k6 button,html body #key p.k4 button{width:var(--kw)!important;min-width:var(--kw)!important;max-width:var(--kw)!important;align-items:flex-start!important;gap:7px!important}
+html body #key p.k4 button>svg{height:34px!important;margin:0!important;max-width:calc(var(--kw) - 16px)!important;transform-origin:0 60%!important}
+html body #key p.k2 button>svg,html body #key p.k5 button>svg{height:34px!important;max-width:calc(var(--kw) - 16px)!important;transform-origin:0 60%!important}
+html body #key p.k6 button>svg{height:26px!important;max-width:calc(var(--kw) - 16px)!important;transform-origin:0 60%!important}
+html body #key p.k2{margin-top:0!important}
+html body #key p.k5{margin-top:42px!important}
+html body #key p.k6{margin-top:14px!important}
+html body #key p.k2::before,html body #key p.k5::before,html body #key p.k4::before{top:-20px!important;font:500 11px/12px var(--sans)!important;letter-spacing:.03em!important;color:rgba(214,221,255,.8)!important}
+html body #key p button .kl,html body #key p.k4 button .kl,html body #key p button[aria-pressed="true"] .kl{display:block!important;font:500 12.5px/14px var(--sans)!important;letter-spacing:.012em!important;text-align:left!important;margin:0!important;padding:0!important;white-space:nowrap}
+html body #key p button[aria-pressed="true"] .kl{font-weight:600!important}
+html body #key .kmore{margin-top:16px!important;max-width:calc(4*var(--gc) + 3*var(--gg))!important}
+html body #hint.gone{opacity:0!important}
+@media (min-width:760px){html body .plab{transform:translate(-50%,20px)!important}
+html body.main:not(.det) .labs{-webkit-mask-image:linear-gradient(#000,#000),radial-gradient(ellipse 380px 70px at 100% 100%,#000 60%,transparent 100%)!important;mask-image:linear-gradient(#000,#000),radial-gradient(ellipse 380px 70px at 100% 100%,#000 60%,transparent 100%)!important}}
+@media (min-width:760px){html body.main:not(.det) #subband{height:88px!important}}
+html body #key .kmore .k1{font:400 12.5px/18px var(--sans)!important;letter-spacing:.008em!important;text-wrap:pretty}
+/* ---- Explore sits in the key again, on the 5th slot (one empty slot after Measure by) ---- */
+@media (min-width:760px){
+html body #key p.k4{position:absolute!important;left:calc(4*var(--kw))!important;top:0!important;margin:0!important}
+html body #key p.k4::after{content:none!important}
+}
+/* ---- names on the sky ---- */
+html body .plab b{font:600 14px/16px var(--semi)!important;letter-spacing:.02em!important;color:#fff!important;text-shadow:0 0 3px rgba(22,26,104,.95),0 0 10px rgba(22,26,104,.8)!important}
+html body .plab span{font:400 11.5px/14px var(--sans)!important;letter-spacing:.012em!important;color:#E6EAFF!important}
+html body .slab{font:500 12.5px/14px var(--semi)!important;letter-spacing:.015em!important;text-shadow:0 0 3px rgba(22,26,104,.9),0 0 9px rgba(22,26,104,.7)!important}
+html body .slab i{font:500 13.5px/14px var(--cond)!important;letter-spacing:.01em!important;font-variant-numeric:lining-nums tabular-nums!important;margin-left:5px!important}
+html body .tick span{font:500 13px/14px var(--cond)!important;letter-spacing:.02em!important;font-variant-numeric:lining-nums tabular-nums!important}
+/* ---- bottom band: everything stands on y = bottom 28 ---- */
+html body #crumb{left:var(--m)!important;bottom:calc(28px + env(safe-area-inset-bottom,0px))!important;font:500 12.5px/16px var(--sans)!important;letter-spacing:.012em!important;gap:8px!important}
+html body #crumb *{font:inherit!important;letter-spacing:inherit!important}
+html body #srcb{left:var(--m)!important;bottom:calc(52px + env(safe-area-inset-bottom,0px))!important;font:400 11.5px/14px var(--sans)!important;letter-spacing:.012em!important;opacity:.85!important}
+html body #dock{right:var(--m)!important;bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
+html body #dock .dbtn{font:500 12.5px/16px var(--sans)!important;letter-spacing:.012em!important}
+html body.clp #crumb{bottom:auto!important}
+/* ---- the sheet: every inner edge of the left block lands on a column line ---- */
+html body #det .dbig .dnum{display:flex;align-items:flex-end;gap:8px;font-style:normal}
+@media (min-width:760px){html body.cl #det .dbig .dnum{min-width:calc(2*var(--gc) + 2*var(--gg) - 8px)}}
+html body.cl #det .dcards{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0 var(--gg)!important}
+html body.cl #det .dcards .dc{overflow:visible!important;min-width:0}
+html body.cl #det .dcards .dc p{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html body.cl #det .dcards .dc .dch{min-height:28px;display:flex;align-items:flex-end;text-wrap:balance}
+html body.cl #det .dcards .dc .dcn{white-space:nowrap!important}
+html body.cl #det .dcards .dc .dcn{margin-top:-3px!important}
+html body.cl #det .dcards .dc:nth-child(7){display:block!important}
+html body.cl #det .dcards .dc .dcs{text-wrap:balance}
+html body.cl #det .dkv dd{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-wrap:pretty}
+@media (min-width:760px){html body.cl #det .dkv{grid-template-columns:calc(var(--gc) + var(--gg)) minmax(0,1fr)!important;column-gap:0!important}
+html body.cl #det .dtiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px var(--gg)!important}}
+html body.det #dock{right:calc(var(--m) + 104px)!important}
+/* ---- the sheet: same margins, tuned tracking and leading ---- */
+html body.cl #det{left:var(--m)!important}
+html body.cl .dright{right:var(--m)!important;top:28px!important}
+html body.cl #det .dmeta{font:500 12.5px/16px var(--sans)!important;letter-spacing:.012em!important;margin:6px 0 0!important}
+html body.cl #det .dmeta span+span{margin-left:9px!important;padding-left:9px!important}
+html body.cl #det .dbig b{letter-spacing:-.022em!important;font-feature-settings:"lnum" 1,"tnum" 0}
+html body.cl #det .dbig i{letter-spacing:0!important}
+html body.cl #det .dbig span{font:500 12.5px/16px var(--sans)!important;letter-spacing:.012em!important}
+html body.cl .dday text{font-size:11.5px;letter-spacing:.012em}.dday text.x{font-size:10px!important}
+html body.cl #det .dch{font:500 11.5px/14px var(--sans)!important;letter-spacing:.02em!important;margin:0 0 5px!important}
+html body.cl #det .dcn b{letter-spacing:-.008em!important;font-weight:300!important}
+html body.cl #det .dcn i{font:500 12.5px/1 var(--sans)!important;letter-spacing:.012em!important}
+html body.cl #det .dcs{font:400 11.5px/15px var(--sans)!important;letter-spacing:.012em!important;margin-top:4px!important}
+html body.cl #det .dsec,html body.cl .dmh{font:600 12px/14px var(--sans)!important;letter-spacing:.02em!important}
+html body.cl .dmh b{font:500 12.5px/14px var(--cond)!important;letter-spacing:.04em!important}
+html body.cl #det .dkv{font:400 12.5px/18px var(--sans)!important;letter-spacing:.008em!important}
+html body.cl #det .dkv dt{font-weight:500!important;letter-spacing:.012em!important}
+html body.cl #det .dtile .dl{font:500 11.5px/13px var(--sans)!important;letter-spacing:.012em!important}
+html body.cl .dmc,html body.cl #det .dright figure.dg p{font:400 11.5px/17px var(--sans)!important;letter-spacing:.012em!important;margin-top:6px!important;text-wrap:pretty}
+html body.cl .dright .dtabs button .dl{font:500 11.5px/14px var(--sans)!important;letter-spacing:.012em!important}
+html body.cl .dm svg text{letter-spacing:.02em}
+html body.cl .bsw .mt{font:600 11.5px var(--semi)!important;letter-spacing:.02em}
+html body.cl .rel button{font:400 11.5px/15px var(--sans);letter-spacing:.012em}
+html body.cl .rel .rn{font:600 12.5px/15px var(--semi);letter-spacing:.015em}
+html body.cl .rel .rh{font:500 14px/15px var(--cond);letter-spacing:.01em}
+html body.cl #det .ddoor button{font:500 12.5px/16px var(--sans)!important;letter-spacing:.012em!important}
+html body.cl #dcl .dial text.al{letter-spacing:.05em!important}
+@media (max-width:1179px){html body,html body.cl{--gg:16px;--m:22px}}
+@media (max-width:1179px) and (min-width:760px) and (min-height:680px){html body.cl #det .dtiles .dtile{grid-column:span 2}}
+@media (max-width:1179px){html body.cl #det .dtile .dl{font-family:var(--semi)!important;letter-spacing:.01em!important}html body.cl #det .dtile{gap:4px!important}}
+@media (max-width:759px){html body{--m:20px}html body #key{--kw:66px}html body #key p.k4{left:0!important}html body #key p.k4 button{width:88px!important;min-width:88px!important;max-width:88px!important}html body #day{top:22px!important;bottom:auto!important;right:var(--m)!important;left:auto!important;width:168px!important;transform:none!important}
+html body.main:not(.det) #sub{top:408px!important;bottom:auto!important;left:var(--m)!important;right:var(--m)!important;transform:none!important;text-align:left!important;max-width:none!important;width:auto!important;font-size:16px!important;line-height:22px!important}
+html body.main:not(.det) #subband{display:none!important}html body .plab b{font-size:12.5px!important;line-height:14px!important;letter-spacing:.015em!important}html body .plab,html body .plab.p1{transform:translate(-50%,18px)!important}html body.clp #det .dcards{gap:0 14px!important}}
+/* grid check: add #grid to the address */
+#gridchk{position:fixed;inset:0 var(--m);display:none;grid-template-columns:repeat(12,1fr);gap:var(--gg);pointer-events:none;z-index:99}
+#gridchk i{background:rgba(255,80,120,.13);border-inline:1px solid rgba(255,80,120,.4)}
+html.grid #gridchk{display:grid}
 </style></head><body>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -976,7 +1085,7 @@ body.det #srcb{bottom:calc(52px + env(safe-area-inset-bottom,0px))}
   <div class="kmore"><p class="k1" id="k1">Every moon is cut into 24 slices, one for each hour of the day. A lit slice is an hour asleep, and the higher the moon floats, the longer the sleep.</p>
   <p class="k3"><span><i class="kd"></i>a gold slice is an hour of dreaming, the rainbow inside is the dream</span><span id="kring" hidden></span><span><i class="ks"></i>a drifting bubble is a story from the wild</span></p></div>
   <p class="k4"><button class="kq" id="khow">how to read this</button><span id="kyou"><i class="ky"></i><button class="kq" id="kq">and you? how long did you sleep</button></span></p></div></div>
-<div id="day"><svg viewBox="0 0 300 92" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"></svg><div id="dayl">pull the moon, and a day passes</div><div id="hint">scroll to zoom, drag to turn, click to sink in</div></div>
+<div id="day"><svg viewBox="0 0 300 70" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"></svg><div id="dayl">pull the moon, and a day passes</div><div id="hint">scroll to zoom, drag to turn, click to sink in</div></div>
 <div id="subband"></div><div id="sub" aria-live="polite"></div>
 <button id="srcb">sources</button><div id="src"></div>
 <nav id="crumb" aria-label="Depth"></nav>
@@ -1285,10 +1394,10 @@ window.__ui={
 // ================= the day: 24 beads on an arc, and a moon to pull across them =================
 (()=>{const svg=document.querySelector('#day svg'),lab=document.getElementById('dayl'),hint=document.getElementById('hint');const NSV='http://www.w3.org/2000/svg';
  const mk=(t,a,p)=>{const e=document.createElementNS(NSV,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
- const X0=22,X1=278,Y0=74,TOP=20;const P=u=>{const x=X0+(X1-X0)*u,y=Y0-(Y0-TOP)*Math.sin(Math.PI*u);return [x,y]};
+ const X0=11,X1=297.4,Y0=58,TOP=2.6;const P=u=>{const x=X0+(X1-X0)*u,y=Y0-(Y0-TOP)*Math.sin(Math.PI*u);return [x,y]};
  const beads=[];for(let i=0;i<=24;i++){const [x,y]=P(i/24);beads.push(mk('circle',{cx:x,cy:y,r:i%6===0?2.6:1.7,class:'db'}))}
  const moon=mk('g',{class:'moon'});mk('circle',{r:11,fill:'#FFFBF0',class:'breath'},moon);mk('circle',{r:11,fill:'#FFFBF0',opacity:.55},moon);mk('circle',{cx:4.5,cy:-2.5,r:8.6,fill:'#8FA5EA',opacity:.5},moon);
- mk('rect',{x:0,y:0,width:300,height:92,fill:'#fff',opacity:0});
+ mk('rect',{x:0,y:0,width:300,height:70,fill:'#fff',opacity:0});
  let cur=-1,down=null,idle='pull the moon, and a day passes';
  function draw(t,auto){const u=Math.max(0,Math.min(1,t/24)),[x,y]=P(u);moon.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);const hr=Math.floor(t+1e-6);
   if(hr!==cur||t===0){cur=hr;beads.forEach((b,i)=>b.classList.toggle('on',t>0&&i<=hr));const s=t>0?clockWords(Math.min(24,hr)):idle;if(lab.textContent!==s)lab.textContent=s;svg.setAttribute('aria-valuenow',hr)}}
@@ -1591,8 +1700,8 @@ function makeBedLive(THREE){const W=900,H=1050,cv=document.createElement('canvas
   ST.forEach((q,i)=>{const x=((i+.5)/ST.length-.5)*XTOT*.92,z=10;q.y=-1+(i%3)*4;q.ring.position.set(x,q.y,z);q.img.position.set(x,q.y,z)});
   placeLab.forEach((d,i)=>d._p=new THREE.Vector3(BAND[i].c,C2D?-15:-47,12));
 
-  S.forEach(o=>{const it=o.it,v=VAL[m](it);o.fT=Math.min(1,it.h/24);o.pn=Math.round(it.h);o.prn=Math.round(it.rem||0);o.remv=it.rem||0;o.gT=it.rem||0;o.ms=msOf(it);const nmn=it.you?'you':it.n.replace('Adults in their ','').toLowerCase();const vv=v==null?'':m==='sleep'?`<img class="mm" src="${MMI(it.h,0)}" alt="hours asleep">`+nm(it.h):m==='dream'?`<img class="mm" src="${MMI(Math.min(24,it.h),it.rem)}" alt="hours dreaming">`+nm(it.rem):(it.kg<1?Math.round(it.kg*1000)+' g':nm(it.kg)+' kg');o.lab.innerHTML=nmn+(vv?`<i>${vv}</i>`:'');o.labW=(nmn.length+vv.length+1)*7.4+14})}
- const placeLab=WORLDS.map((W,i)=>{const av=W.items.reduce((a,b)=>a+b.h,0)/W.items.length;const d=mkLab(`<b>${W.t.toLowerCase()}</b><span>${NW(W.items.length)} sleepers, ${nm(av)} h on average</span>`,'');d.className='plab p'+(i%2);d.style.pointerEvents='auto';d.onclick=e=>{e.stopPropagation();focusLane(i)};return d});
+  S.forEach(o=>{const it=o.it,v=VAL[m](it);o.fT=Math.min(1,it.h/24);o.pn=Math.round(it.h);o.prn=Math.round(it.rem||0);o.remv=it.rem||0;o.gT=it.rem||0;o.ms=msOf(it);const nmn=it.you?'you':it.n.replace('Adults in their ','').toLowerCase();const vv=v==null?'':m==='sleep'?`<img class="mm" src="${MMI(it.h,0)}" alt="hours asleep">`+nm(it.h):m==='dream'?`<img class="mm" src="${MMI(Math.min(24,it.h),it.rem)}" alt="hours dreaming">`+nm(it.rem):(it.kg<1?Math.round(it.kg*1000)+' g':nm(it.kg)+' kg');o.lab.innerHTML=nmn+(vv?`<i>${vv}</i>`:'');o.labW=(nmn.length+String(vv).replace(/<[^>]*>/g,'').length+(String(vv).indexOf('<img')>=0?3:0)+1)*6.3+16})}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{placeLab.forEach(d=>d._w2=0)}catch(e){}});const placeLab=WORLDS.map((W,i)=>{const av=W.items.reduce((a,b)=>a+b.h,0)/W.items.length;const d=mkLab(`<b>${W.t.toLowerCase()}</b><span>${NW(W.items.length)} sleepers, ${nm(av)} h on average</span>`,'');d.className='plab p'+(i%2);d.style.pointerEvents='auto';d.onclick=e=>{e.stopPropagation();focusLane(i)};return d});
  // --- layouts
  let LL=[],LSET=new Set(),lv3=null;
  let det=null,detNew=false,detT0=0,detStg=-1,detHr=-1,LT=0;const dp=document.createElement('div');dp.id='det';document.getElementById('ov').appendChild(dp);const dusk=document.createElement('div');dusk.id='dusk';{const lb0=document.querySelector('#stage .labs');if(lb0)lb0.parentNode.insertBefore(dusk,lb0);else document.body.insertBefore(dusk,document.getElementById('ov'))}const nite=document.createElement('div');nite.id='nite';{const lb1=document.querySelector('#stage .labs'),ov=document.getElementById('ov');if(lb1)lb1.parentNode.insertBefore(nite,lb1);else ov.parentNode.insertBefore(nite,ov)}const dcl=document.createElement('div');dcl.id='dcl';document.getElementById('ov').appendChild(dcl);let dclK='',vox=.1,voy=0;const _cv=new THREE.Vector3(),_cr=new THREE.Vector3();
@@ -2299,7 +2408,7 @@ function makeRhythm(THREE,host,api,GA){const cv=host.querySelector(api.cv||'.gwv
   TL.push({svg:`<path d="M10 20Q30 3 50 20Q30 37 10 20Z" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="30" cy="20" r="5.4" fill="#FFB9CC"/><circle cx="30" cy="46" r="8.5" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="1.8"/><path d="M30 37.5a8.5 8.5 0 0 1 0 17Z" fill="#fff"/>`,say:'Hold to let it sleep, and let go before the eye in the sky opens. Fill its moon before dawn.',gm:'watch'});
   if(it.cyc)TL.push({svg:`<path d="M5 44Q17 56 29 44T55 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray=".1 4.6"/><circle cx="17" cy="24" r="8" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="1.8"/><circle cx="42" cy="22" r="10" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="1.8"/><circle cx="43.5" cy="23.5" r="5" fill="#FFE27A"/>`,say:'Every wave of sleep ends in a dream. Press as the pearl reaches the gold.',gm:'beat'});
   if(it.cyc)TL.push({svg:`<image href="${IC.wave}" x="-6" y="-6" width="72" height="72"/>`,say:'Play its lullaby.',gw:2});
-  dp.innerHTML=`<div class="dtop"><p class="dmeta">${META}</p><div class="dhr"><p class="dbig"><b>${nm(it.h)}</b><i>h</i><span>asleep in<br>${it.you?'the last':'every'} 24</span></p><div class="dst"><p class="dstage">${STG.map((s2,i)=>i===2&&!rm?'':`<button data-s="${i}" aria-pressed="false" title="${s2}" aria-label="${s2}">${EYE3[i]?`<img src="${EYE3[i]}" alt="">`:`<svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${EYE[i]}</svg>`}<span class="dl">${s2}</span></button>`).join('')}</p><p class="dnow"><b>1</b><span>of 24 hours</span></p></div></div><p class="dlead">${LEAD}</p></div>${FACTS}
+  dp.innerHTML=`<div class="dtop"><p class="dmeta">${META}</p><div class="dhr"><p class="dbig"><em class="dnum"><b>${nm(it.h)}</b><i>h</i></em><span>asleep in<br>${it.you?'the last':'every'} 24</span></p><div class="dst"><p class="dstage">${STG.map((s2,i)=>i===2&&!rm?'':`<button data-s="${i}" aria-pressed="false" title="${s2}" aria-label="${s2}">${EYE3[i]?`<img src="${EYE3[i]}" alt="">`:`<svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${EYE[i]}</svg>`}<span class="dl">${s2}</span></button>`).join('')}</p><p class="dnow"><b>1</b><span>of 24 hours</span></p></div></div><p class="dlead">${LEAD}</p></div>${FACTS}
    <p class="dsec">how it sleeps</p>${(()=>{const x=XT[it.n],a=x&&ACT[x[0]],rw=[];if(it.kind==='ppl'||it.you){rw.push(['awake by','the day, asleep in one block at night']);if(it.r)rw.push(['needs',it.r[0]+' to '+it.r[1]+' hours for this age, '+(it.h<it.r[0]?nm(Math.round((it.r[0]-it.h)*10)/10)+' more than it gets':it.h>it.r[1]?'less than it gets':'and it gets them')])}else if(x){rw.push(['awake by',a[0]+', '+a[1]]);rw.push(['sleeps',x[1]])}if(it.cyc)rw.push(['one wave',(it.cyc*60>=120?nm(Math.round(it.cyc*10)/10)+' hours':Math.round(it.cyc*60)+' minutes')+' from light sleep to dream, about '+Math.max(1,Math.round(it.h/it.cyc))+' a day']);if(fact)rw.push(['note',fact]);return rw.length?`<dl class="dkv">${rw.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`:''})()}<p class="dtiles">${TL.map((q,i)=>`<button class="dtile" data-i="${i}" title="${q.say}" aria-label="${q.say}"><svg viewBox="0 0 60 60"><defs><filter id="tb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>${q.svg}</svg><span class="dl">${LAB(q)}</span></button>`).join('')}</p>
    <p class="dsec">among the others</p><p class="dtabs">${GS.map((g,i)=>`<button data-g="${i}" aria-pressed="${i===0}" title="${g[1]}" aria-label="${g[1]}"><svg viewBox="0 0 40 22" fill="currentColor">${TABI[g[1]]}</svg><span class="dl">${({'among everyone':'everyone','its 24 hours':'24 hours','weight and sleep':'weight','waves of sleep':'waves'})[g[1]]||g[1]}</span></button>`).join('')}</p>`+GS.map(g=>mkG(g[0],g[1])).join('')+`<p class="ddoor">${it.world?`<button data-d="place">${it.world.t.toLowerCase()}</button>`:''}<button data-d="kind">${FL[kk]}</button>${sy?`<button data-d="story">${sy.t.toLowerCase()}</button>`:''}<button class="dback">the whole sky</button></p>`;
   {const NI={st0:'<path d="M3 12q9 6 18 0"/><path d="M3 12h18" opacity=".45"/>',st1:'<path d="M3 11q9 7 18 0"/><path d="M7 15.2l-1.2 2.4M12 16.4v2.8M17 15.2l1.2 2.4"/>',st2:'<path d="M3 14q9 7 18 0"/><path d="M12 3.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#FFD98A" stroke="none"/>',st3:'<path d="M2.5 12q9.5-8 19 0q-9.5 8-19 0z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>',
@@ -2345,7 +2454,7 @@ function makeRhythm(THREE,host,api,GA){const cv=host.querySelector(api.cv||'.gwv
     for(let u=.2;u<.93;u+=.035)TP.push(o.tgt.x+(q.tgt.x-o.tgt.x)*u,o.tgt.y+(q.tgt.y-o.tgt.y)*u,o.tgt.z+(q.tgt.z-o.tgt.z)*u);
     const d=mkLab('','');d.className='llab';d.innerHTML=`<i>${l.why}</i><b>${q.it.you?'you':(q.it.kind==='ppl'&&/^\d/.test(q.it.n)?'people in their ':'')+q.it.n.replace('Adults in their ','people in their ').toLowerCase()}, ${nm(q.it.h)} h</b>`;d._o=q;d.onclick=e=>{e.stopPropagation();detail(q)};d.onpointerdown=e=>e.stopPropagation();LL.push(d)});
    if(TP.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(TP,3));const p=new THREE.Points(g,PM(.8,1.5));p.renderOrder=1;terr.add(p)}}Object.assign(G,{tx:o.tgt.x,ty:o.tgt.y+(asp<1?MD*1.5*MS0:0),tz:o.tgt.z,yaw:.28,pitch:.1,zoom:(asp<1?560:360)/D});
-  setHead(it.world?it.world.t:'',nmn);setNote([`One slice of the moon is one hour. Watch a whole day pass: ${it.you?'you fall':'it falls'} asleep${rm?', dreams,':''} and wakes again.`],{m:[[0,0,it.you?1:0,.7,.5],[it.h/3,0,it.you?1:0,.7,.5],[it.h*2/3,0,it.you?1:0,.7,.5],[it.h,rm||0,it.you?1:0,.7,.5]]});crumbsO()}
+  setHead(it.world?it.world.t:'',nmn);say(it.you?`You slept ${fmt(it.h)} last night.`:`${nmn} ${/s$/.test(nmn)&&/^(People|Adults)/.test(nmn)?'sleep':'sleeps'} ${fmt(it.h)} a day.`,true);setNote([`One slice of the moon is one hour. Watch a whole day pass: ${it.you?'you fall':'it falls'} asleep${rm?', dreams,':''} and wakes again.`],{m:[[0,0,it.you?1:0,.7,.5],[it.h/3,0,it.you?1:0,.7,.5],[it.h*2/3,0,it.you?1:0,.7,.5],[it.h,rm||0,it.you?1:0,.7,.5]]});crumbsO()}
  function demoNext(){const k=demo.k,it=det.it;demo=null;dp.querySelectorAll('.dtile').forEach(q=>q.classList.remove('on'));const open=name=>{const tb=[...dp.querySelectorAll('.dtabs button')],fg=[...dp.querySelectorAll('.dg')],i=tb.findIndex(b=>b.title===name);if(i<0)return false;if(!fg[i].classList.contains('on'))tb[i].click();if(!fg[i].classList.contains('big'))fg[i].click();return true};
   if(k==='dream'||k==='naps'||k==='block')open('waves of sleep')||open('among everyone');else if(k==='size'||k==='brain')open('weight and sleep')||open('among everyone');else if(k==='half'){const sy=storyFor(it);if(sy)storyCard(sy);else open('among everyone')}else open('among everyone')}
  function closeDet(){if(!det)return;gmEnd(1);clearLinks();det=null;document.body.classList.remove('det');if(focus>=0)focusLane(focus);else overview()}
@@ -2461,13 +2570,13 @@ function makeRhythm(THREE,host,api,GA){const cv=host.querySelector(api.cv||'.gwv
   if(!(fr++%20)||!ovR){const q=[...document.getElementById('ov').children].map(e=>e.getBoundingClientRect()),d2=document.getElementById('day').getBoundingClientRect();ovR=[...q.map(r=>[0,r.top-8,r.right+18,r.bottom+8]),[d2.left-10,d2.top-10,d2.right+10,d2.bottom+8]]}
   const blocked=(x,y)=>stack.length===1&&ovR.some(r=>x>r[0]&&x<r[2]&&y>r[1]&&y<r[3]);
   const place=(d,p)=>{v.copy(p).project(cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*h;d.style.left=x+'px';d.style.top=y+'px';d.style.display=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05&&!blocked(x,y)?'':'none'};
-  LL.forEach(d=>{lv3.copy(d._o.pos);lv3.y-=MD*.62*(d._o.ms||1)+2;place(d,lv3)});const PLX=[];placeLab.forEach((d,i)=>{place(d,d._p);if(det||!BAND[i]||!BAND[i].n)d.style.display='none';if(d.style.display!=='none'&&focus<0){const x0=parseFloat(d.style.left),w2=(d._w2||(d._w2=d.offsetWidth/2+8));{let rw=0;while(rw<4&&PLX.some(q=>q[2]===rw&&Math.abs(q[0]-x0)<q[1]+w2))rw++;if(rw>3)d.style.display='none';else{PLX.push([x0,w2,rw]);if(rw)d.style.top=(parseFloat(d.style.top)+rw*(innerWidth<700?19:28))+'px'}}}d.style.opacity=focus<0?1:focus===i?0:.25;d.style.pointerEvents=focus===i?'none':'auto'});
+  LL.forEach(d=>{lv3.copy(d._o.pos);lv3.y-=MD*.62*(d._o.ms||1)+2;place(d,lv3)});const PLX=[];window.__pbl=1e9;if(!(fr%120))placeLab.forEach(d=>d._w2=0);placeLab.forEach((d,i)=>{d._rw=0;place(d,d._p);if(det||!BAND[i]||!BAND[i].n)d.style.display='none';if(d.style.display!=='none'&&focus<0){const x0=parseFloat(d.style.left),w2=(d._w2||(d.firstElementChild.offsetWidth?(d._w2=d.firstElementChild.offsetWidth/2+(innerWidth<700?5:8)):30));{d._x0=x0;d._ww=w2}}d.style.opacity=focus<0?1:focus===i?0:.25;d.style.pointerEvents=focus===i?'none':'auto'});if(focus<0&&!det){const v0=placeLab.filter(d=>d.style.display!=='none').sort((a,b)=>a._x0-b._x0);v0.forEach(d=>{let rw=0;while(rw<4&&PLX.some(q=>q[2]===rw&&Math.abs(q[0]-d._x0)<q[1]+d._ww))rw++;if(rw>3)d.style.display='none';else{PLX.push([d._x0,d._ww,rw]);d._rw=rw}});const vs=v0.filter(d=>d.style.display!=='none');if(vs.length){const ts=vs.map(d=>parseFloat(d.style.top)),mx=Math.max(...ts),mn=Math.min(...ts),snap=mx-mn<36;vs.forEach((d,k)=>{d.style.top=((snap?mx:ts[k])+d._rw*(innerWidth<700?19:22))+'px'});window.__pbl=mn}}
   tickLabels.forEach(d=>{place(d,focus>=0?d._p:d._pr);if(focus<0)d.style.left=Math.min(w-34,parseFloat(d.style.left)+46)+'px';else d.style.left=(parseFloat(d.style.left)-30)+'px';const dd=cam.position.distanceTo(d._p);if(det||(focus>=0?d._w!==focus:d._w!==FIRSTW))d.style.display='none'});
   // name tags: you, whoever the pointer is on, the extremes of each place, and everyone in the place in focus; they never overlap
   {const hs=hovO&&hovO.userData.o;const pri=o=>o===hs?1e3:o.it.you?900:(o.key?100:0)+VAL.sleep(o.it);const used=[];tickLabels.forEach(d=>{if(d.style.display!=='none'){const tx=parseFloat(d.style.left),ty2=parseFloat(d.style.top);used.push([tx-30,ty2-12,tx+30,ty2+12])}});
    const cand=S.filter(o=>!det&&o.al>.5&&(o===hs||o.it.you||(focus===o.li&&(tagAll||o.key))||(focus<0&&(o.key||filt!=='all')))).sort((a,b)=>pri(b)-pri(a));
    for(const o of S)o._show=false;
-   let shownN=0;for(const o of cand){if(shownN>=(focus>=0||filt!=='all'?(w<900?9:16):(w<900?5:9)))break;v.copy(o.pos);v.y-=MD*.6*(o.ms||1)+1.4;v.project(cam);if(v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1)continue;const x=(v.x+1)/2*w,y=(1-v.y)/2*h+11,tw=o.labW/2;const bx=[x-tw,y-11,x+tw,y+11];if(blocked(x-tw,y)||blocked(x+tw,y))continue;
+   let shownN=0;for(const o of cand){if(shownN>=(focus>=0||filt!=='all'?(w<900?9:16):(w<900?5:9)))break;v.copy(o.pos);v.y-=MD*.6*(o.ms||1)+1.4;v.project(cam);if(v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1)continue;let x=(v.x+1)/2*w,y=(1-v.y)/2*h+11;if(focus<0&&y+11>window.__pbl-58){v.copy(o.pos);v.y+=MD*.6*(o.ms||1)+1.4;v.project(cam);x=(v.x+1)/2*w;y=(1-v.y)/2*h-11}const tw=o.labW/2;const bx=[x-tw,y-11,x+tw,y+11];if(blocked(x-tw,y)||blocked(x+tw,y))continue;
     if(used.some(u=>!(bx[2]<u[0]||bx[0]>u[2]||bx[3]<u[1]||bx[1]>u[3])))continue;used.push(bx);o._show=true;shownN++;o.lab.style.left=x+'px';o.lab.style.top=y+'px'}
    for(const o of S){const d=o._show?'':'none';if(o.lab.style.display!==d)o.lab.style.display=d}}
   requestAnimationFrame(loop)})();
@@ -2785,4 +2894,4 @@ const iv=setInterval(()=>{const k=document.getElementById('key');if(k&&k.querySe
  function fix(){document.querySelectorAll('#key .k2 button').forEach(b=>{const s=MI[b.title];if(!s)return;const o=b.querySelector('svg:not(.nk)');if(o){o.insertAdjacentHTML('beforebegin',s);o.remove()}else if(!b.querySelector('svg.nk'))b.insertAdjacentHTML('afterbegin',s)})}
  const go=()=>{fix();setTimeout(fix,400);setTimeout(fix,1600);const k=document.getElementById('key');if(k)new MutationObserver(()=>{if(document.querySelector('#key .k2 button svg:not(.nk)'))fix()}).observe(k,{childList:true,subtree:true})};
  document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
-</script></body></html>
+</script><div id="gridchk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><script>{const g=()=>document.documentElement.classList.toggle('grid',location.hash==='#grid');addEventListener('hashchange',g);g()}</script></body></html>
